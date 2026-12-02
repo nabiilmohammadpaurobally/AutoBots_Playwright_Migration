@@ -11,6 +11,15 @@ test.describe('PlaywrightConfig', () => {
     expect(config.headless).toBe(false);
   });
 
+  test('loads the portal password from the environment', () => {
+    const config = PlaywrightConfig.fromEnv({
+      PAGE_URL: 'https://example.com',
+      USER_PASSWORD: 'example-password'
+    } as NodeJS.ProcessEnv);
+
+    expect(config.userPassword).toBe('example-password');
+  });
+
   test('throws for invalid headless value', () => {
     expect(() => PlaywrightConfig.fromEnv({ BROWSER_OPTION: 'chrome', PAGE_URL: 'https://example.com', HEADLESS: 'maybe' } as NodeJS.ProcessEnv)).toThrow(
       /HEADLESS must be 'true' or 'false'/

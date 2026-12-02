@@ -7,6 +7,7 @@ const supportedBrowserOptions: readonly BrowserOption[] = ['chrome', 'edge', 'bs
 export class PlaywrightConfig {
   public readonly browserType: BrowserOption;
   public readonly pageUrl: string;
+  public readonly userPassword: string;
   public readonly connectionString: string;
   public readonly browserStackUserName: string;
   public readonly browserStackAccessKey: string;
@@ -18,6 +19,7 @@ export class PlaywrightConfig {
   private constructor(values: {
     browserType: BrowserOption;
     pageUrl: string;
+    userPassword: string;
     connectionString: string;
     browserStackUserName: string;
     browserStackAccessKey: string;
@@ -28,6 +30,7 @@ export class PlaywrightConfig {
   }) {
     this.browserType = values.browserType;
     this.pageUrl = values.pageUrl;
+    this.userPassword = values.userPassword;
     this.connectionString = values.connectionString;
     this.browserStackUserName = values.browserStackUserName;
     this.browserStackAccessKey = values.browserStackAccessKey;
@@ -48,6 +51,7 @@ export class PlaywrightConfig {
     return new PlaywrightConfig({
       browserType,
       pageUrl: env.PAGE_URL ?? '',
+      userPassword: env.USER_PASSWORD ?? '',
       connectionString: env.BROWSERSTACK_CDP_URL ?? 'wss://cdp.browserstack.com/playwright',
       browserStackUserName: env.BROWSERSTACK_USERNAME ?? '',
       browserStackAccessKey: env.BROWSERSTACK_ACCESS_KEY ?? '',
